@@ -28,7 +28,12 @@ const GenericEmptyCardComponent = ({title, message, image, buttonText, onPress}:
         </View>
         {
           onPress ?
-          <PrimaryButton onPress={onPress} buttonText={buttonText || 'Press'} buttonColor={Appearance.getColorScheme() === 'dark' ? darkColor[900] : 'white'}/>
+          <PrimaryButton 
+            onPress={onPress} 
+            buttonText={buttonText || 'Press'} 
+            buttonColor={Appearance.getColorScheme() === 'dark' ? darkColor[900] : 'white'}
+            textStyle='text-black'
+          />
           :
           <></>
         }
@@ -37,4 +42,4 @@ const GenericEmptyCardComponent = ({title, message, image, buttonText, onPress}:
   )
 }
 
-export default GenericEmptyCardComponent
+export default GenericEmptyCardComponent 

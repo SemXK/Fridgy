@@ -1,6 +1,10 @@
 import { UserContext } from '@/app/_layout'
 import DietListComponent from '@/components/details/Lists/DietListComponent'
 import MiniProfileComponent from '@/components/details/MiniSections/MiniProfileComponent'
+import CustomerBodyFatComponent from '@/components/graphs/CustomerBodyFatComponent'
+import CustomerCaloryConsumptionComponent from '@/components/graphs/CustomerCaloryConsumptionComponent'
+import CustomerMuscularMassComponent from '@/components/graphs/CustomerMuscolarMassComponent'
+import CustomerWeightComponent from '@/components/graphs/CustomerWeightComponent'
 import BackButtonHeader from '@/components/headers/BackButtonHeader'
 import { DataPoint } from '@/components/thirdParty/LineGraph'
 import { NutritionistPivot } from '@/constants/interfaces/pivots'
@@ -9,6 +13,7 @@ import { primaryColor } from '@/constants/theme'
 import { ConsumerController } from '@/controllers/ConsumerController'
 import { getEcho } from '@/scripts/LaravelEcho'
 import { router, useLocalSearchParams } from 'expo-router'
+import moment from 'moment'
 import React, { useContext, useEffect, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
@@ -32,32 +37,35 @@ const NutritionistDetailPage = () => {
   const [caloriesList, setCaloriesList] = useState<DataPoint[]>([])
 
   // $ Functions
+  const getUserFitnessStat = async () => {
+    await ConsumerController.getFitnessStatList(5)
+    .then((res) => {
+      const weightData: DataPoint[] = []
+      const fatData: DataPoint[] = []
+      const muscleData: DataPoint[] = []
+      const caloriesData: DataPoint[] = []
+      const periodData: DataPoint[] = []
+
+      // 1$ Create Data from user to create Graphs
+      res.map((item) => {
+        weightData.push({value: item.weight, label: 'kg'})
+        fatData.push({value: item.bodyFatPercentage, label: '%'})
+        muscleData.push({value: item.muscularMassPercentage, label: '%'})
+        periodData.push({value: item.id, label: moment(item.created_at).format('DD/MM').toString()})
+        caloriesData.push({value: item.dailyCalories, label: 'kcal'})
+      })
+      setWeightList(weightData)
+      setFatList(fatData)
+      setMuscleList(muscleData)
+      setCaloriesList(caloriesData)
+      setFitnessDateList(periodData)
+      })
+  }
   const getNutritionistDetail = async () => {
     setLoading(true)
     await ConsumerController.getNutritionistDetail(nutritionistId)
       .then((res) => {
         setNutritionist(res as NutritionistPivot<User>)
-        // const weightData: DataPoint[] = []
-        // const fatData: DataPoint[] = []
-        // const muscleData: DataPoint[] = []
-        // const caloriesData: DataPoint[] = []
-        // const periodData: DataPoint[] = []
-
-        // 1$ Create Data from user to create Graphs
-        // user.fitnessStats.map((item) => {
-        //   weightData.push({value: item.weight, label: 'kg'})
-        //   fatData.push({value: item.bodyFatPercentage, label: '%'})
-        //   muscleData.push({value: item.muscularMassPercentage, label: '%'})
-        //   periodData.push({value: item.id, label: moment(item.created_at).format('DD/MM').toString()})
-        //   caloriesData.push({value: item.dailyCalories, label: 'kcal'})
-        // })
-        // setWeightList(weightData)
-        // setFatList(fatData)
-        // setMuscleList(muscleData)
-        // setCaloriesList(caloriesData)
-        // setFitnessDateList(periodData)
-        
-        
 
       })
       .finally(() => {
@@ -71,11 +79,13 @@ const NutritionistDetailPage = () => {
     setCustomerWebsocket(channel)
     channel.listen(`.DietStatusActivation`, () => {
       getNutritionistDetail()
+      getUserFitnessStat()
     })
   }
   useEffect(() => {
     if(nutritionistId) {
       getNutritionistDetail();
+      getUserFitnessStat()
       setupWebSocket()
     }
     else {
@@ -106,14 +116,14 @@ const NutritionistDetailPage = () => {
                   <DietListComponent  currentUserDetail={nutritionist}/>
 
                   {/* Grafici Statistiche */}
-                  {/* <View className="mb-4">
+                  <View className="mb-4">
                     <View className="flex flex-col  gap-4 w-full ">
                       <CustomerWeightComponent dataList={weightList} periodList={fitnessDateList} />
                       <CustomerBodyFatComponent dataList={fatList} periodList={fitnessDateList} />
                       <CustomerMuscularMassComponent dataList={muscleList} periodList={fitnessDateList}/>
                       <CustomerCaloryConsumptionComponent dataList={caloriesList} periodList={fitnessDateList}/>
                     </View>
-                  </View> */}
+                  </View>
 
                 </View>
               )

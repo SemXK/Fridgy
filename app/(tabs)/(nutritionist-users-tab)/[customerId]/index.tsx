@@ -43,17 +43,17 @@ const CustomerDetailPage = () => {
     setLoading(true)
     await NutritionistController.getCustomerDetail(customerId)
       .then((res) => {
-        const user = res as CustomertPivot<User>;
-        setCustomer(user)
+        const resp = res as CustomertPivot<User>;
 
+        setCustomer(resp)
         // 1$ Create Data from user to create Graphs
-        if(user.fitnessStats) {
+        if(resp.fitnessStats) {
           const weightData: DataPoint[] = []
           const fatData: DataPoint[] = []
           const muscleData: DataPoint[] = []
           const caloriesData: DataPoint[] = []
           const periodData: DataPoint[] = []
-          user.fitnessStats.map((item) => {
+          resp.fitnessStats.map((item) => {
             weightData.push({value: item.weight, label: 'kg'})
             fatData.push({value: item.bodyFatPercentage, label: '%'})
             muscleData.push({value: item.muscularMassPercentage, label: '%'})
@@ -66,7 +66,6 @@ const CustomerDetailPage = () => {
           setCaloriesList(caloriesData)
           setFitnessDateList(periodData)
         }
-
       })
       .finally(() => {
         setLoading(false)
@@ -93,6 +92,7 @@ const CustomerDetailPage = () => {
     await NutritionistController.saveNewFitnessStat(fitnessStat)
       .then(() =>{
         SetNewStatsSheet(false)
+        getCustomerDetail()
       })
   }
 
@@ -152,13 +152,10 @@ const CustomerDetailPage = () => {
                   {/* Lista Piani Alimentari */}
                   <DietListComponent newDietPress={() => setShowNewDietSheet(true)} currentUserDetail={customer}/>
 
-
                 </View>
               )
             }}
           />
-
-
         </View>
         :
         <View className="w-full flex flex-row justify-center">
@@ -166,23 +163,25 @@ const CustomerDetailPage = () => {
         </View>
       }
 
-    {/* BottomSheet */}
-    {
-      showNewDietSheet && 
-      <BottomSheetComponent
-        height={.8}
-        onClose={() => setShowNewDietSheet(false)}
-        ShownComponent={() => <DietForm onSubmit={handleSubmit} />}
-      />
-    }
-    {
-      showNewStatsSheet && 
-      <BottomSheetComponent
-        height={.8}
-        onClose={() => SetNewStatsSheet(false)}
-        ShownComponent={() => <FitnessStatForm customer={customer!} onSubmit={saveNewFitnessStats} />}
-      />
-    }
+      {/* New Diet BottomSheet */}
+      {
+        showNewDietSheet && 
+        <BottomSheetComponent
+          height={.8}
+          onClose={() => setShowNewDietSheet(false)}
+          ShownComponent={() => <DietForm onSubmit={handleSubmit} />}
+        />
+      }
+
+      {/* New Stats BottomSheet */}
+      {
+        showNewStatsSheet && 
+        <BottomSheetComponent
+          height={.8}
+          onClose={() => SetNewStatsSheet(false)}
+          ShownComponent={() => <FitnessStatForm customer={customer!} onSubmit={saveNewFitnessStats} />}
+        />
+      }
 
 
     </SafeAreaView>

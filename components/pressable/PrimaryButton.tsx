@@ -1,8 +1,8 @@
 import 'react-native-reanimated';
 
-import { primaryColor } from '@/constants/theme';
+import { darkColor, primaryColor } from '@/constants/theme';
 import React from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Appearance, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import ThemedText from '../ui/ThemedText';
 
@@ -43,7 +43,7 @@ const PrimaryButton = ({ onPress,
         justifyContent: 'center', 
         alignItems: 'center' 
       }}
-      textColor='white'
+      textColor={Appearance.getColorScheme() === 'dark' ? darkColor[900] : 'white'}
       disabled={disabled}
       onPress={!isLoading ? onPress : undefined}
       className={className}

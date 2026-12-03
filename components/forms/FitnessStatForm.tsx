@@ -32,9 +32,14 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
     await NutritionistController.getLastFitnessStat(customer.id)
       .then((res) => {
         const response = res as FitnessStat
-        setFitnessStat(response as FitnessStat);
-        setDailyCalories(String(response.dailyCalories));
-
+        if(response) {
+          setFitnessStat(response as FitnessStat);
+          setDailyCalories(String(response.dailyCalories || 0));
+          setAge(String(response.age))
+          setHeight(String(response.height))
+          setWeightGoal(String(response.weightGoal))
+        
+        }
       })
   }
   /**
@@ -135,7 +140,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle='text-primary-500 text-2xl'
+              textStyle='text-primary-500 text-lg'
               label={fitnessStat ? fitnessStat.weight + " kg" : ' - '}
             />
           </View>
@@ -148,7 +153,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle={`text-2xl ${fitnessStat && fitnessStat.weight < Number(weight) ? 'text-rose-500' : 'text-emerald-500'}`}
+              textStyle={`text-2xl line-clamp-1 ${fitnessStat && fitnessStat.weight < Number(weight) ? 'text-rose-500' : 'text-emerald-500'}`}
               label={calculateVariation(weight, fitnessStat?.weight)}
             />
           </View>
@@ -174,7 +179,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle='text-primary-500 text-2xl'
+              textStyle='text-primary-500 text-lg'
               label={fitnessStat ? fitnessStat.bodyFatPercentage + " %" : ' - '}
             />
           </View>
@@ -187,7 +192,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle={`text-2xl ${fitnessStat && fitnessStat.bodyFatPercentage < Number(bodyFatPercentage) ? 'text-rose-500' : 'text-emerald-500'}`}
+              textStyle={`text-2xl line-clamp-1 ${fitnessStat && fitnessStat.bodyFatPercentage < Number(bodyFatPercentage) ? 'text-rose-500' : 'text-emerald-500'}`}
               label={calculateVariation(bodyFatPercentage, fitnessStat?.bodyFatPercentage)}
             />
           </View>
@@ -214,7 +219,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle='text-primary-500 text-2xl'
+              textStyle='text-primary-500 text-lg'
               label={fitnessStat ? fitnessStat.muscularMassPercentage + " %" : ' - '}
             />
           </View>
@@ -227,7 +232,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle={`text-2xl ${fitnessStat && fitnessStat.muscularMassPercentage > Number(muscularMassPercentage) ? 'text-rose-500' : 'text-emerald-500'}`}
+              textStyle={`text-2xl line-clamp-1 ${fitnessStat && fitnessStat.muscularMassPercentage > Number(muscularMassPercentage) ? 'text-rose-500' : 'text-emerald-500'}`}
               label={calculateVariation(muscularMassPercentage, fitnessStat?.muscularMassPercentage)}
             />
           </View>
@@ -254,7 +259,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
             <ThemedText 
               font="Nunito-Bold"
               darkModeDisabled
-              textStyle='text-primary-500 text-2xl'
+              textStyle='text-primary-500 text-lg'
               label={fitnessStat ? fitnessStat.dailyCalories + " kcal" : ' - '}
             />
           </View>
@@ -262,6 +267,7 @@ const FitnessStatForm = ({onSubmit, customer}: FSFInterface) => {
 
         <PrimaryButton
           buttonText='Registra Statistiche'
+          textStyle='text-white'
           onPress={submitNewStats}
           isLoading={loading}
         />

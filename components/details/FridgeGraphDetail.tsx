@@ -284,7 +284,7 @@ const FridgeGraphDetail = ({productList}: FGD) => {
             className="rounded-xl"
             style={{
               height:'100%',
-              padding: 16,
+              padding: 4,
               marginRight: 10,
               borderRadius: 20,
               backgroundColor: Appearance.getColorScheme() === 'dark' ? darkColor[800] : 'white',
@@ -292,7 +292,6 @@ const FridgeGraphDetail = ({productList}: FGD) => {
             <FridgeActionCalendar />
           </View>
         </View>
-
 
       </PagerView>
     </View>

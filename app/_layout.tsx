@@ -143,7 +143,6 @@ export default function RootLayout() {
     echo.connector.pusher.connection.bind('error', (err: any) => {
       console.log('Payment Pusher Error', err);
     });
-    
     setPaymentChannel(echo.channel('payment-confirmation'));
   }
 

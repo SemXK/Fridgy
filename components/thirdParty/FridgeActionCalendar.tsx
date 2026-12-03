@@ -72,7 +72,7 @@ const FridgeActionCalendar = () => {
 
       <Calendar
         headerStyle={{
-          paddingHorizontal: 16,
+          paddingHorizontal: 12,
         }}
         theme={{
           calendarBackground:  Appearance.getColorScheme() === 'dark' ? darkColor[800] : 'white',
@@ -89,12 +89,13 @@ const FridgeActionCalendar = () => {
           monthTextColor: primaryColor[500],
           backgroundColor: 'red',
           textMonthFontWeight: '700',
-          textMonthFontSize: 12
+          textMonthFontSize: 10
 
         }}
         onDayLongPress={openDayAgenda}
         firstDay={1}
         hideDayNames
+        hideExtraDays
         monthFormat='MMMM yyyy'
         markingType={'multi-dot'}
         markedDates={fridgeActions}

@@ -118,9 +118,9 @@ export abstract class NutritionistController extends Controller {
    */
   static getLastFitnessStat = async (customerId: number): Promise<FitnessStat> => {
     return await this.authenticatedGetCall(`nutritionist/customer-last-stats/${customerId}`)
-      .then((res: AxiosResponse<FitnessStat>) => {
+      .then((res: AxiosResponse<{fitnessStat: FitnessStat}>) => {
         if (res.status === 200) {
-          return res.data
+          return res.data.fitnessStat
         }
         throw new AxiosError("Unexpected response status: " + res.status);
     });

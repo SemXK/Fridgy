@@ -21,7 +21,11 @@ const EmptyClientList = ({onPress}: ECLInterface) => {
           <ThemedText darkModeDisabled textStyle='text-white text-xl' font="Nunito-Bold" label="Non hai Clienti" />
           <ThemedText darkModeDisabled textStyle='text-white'  label="Crea in tuo codice invito e invita i tuoi Clienti" />
         </View>
-        <PrimaryButton onPress={onPress} buttonText="Crea Codice Invito" buttonColor={Appearance.getColorScheme() === 'dark' ? darkColor[900] : 'white'}/>
+        <PrimaryButton 
+          onPress={onPress} 
+          buttonText="Crea Codice Invito" 
+          buttonColor={Appearance.getColorScheme() === 'dark' ? darkColor[900] : 'white'}
+        />
       </View>
     </View>
   )

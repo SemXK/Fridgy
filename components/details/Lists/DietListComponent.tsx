@@ -176,7 +176,6 @@ const DietListComponent = ({currentUserDetail, newDietPress}: DLCInterface) => {
         </View>
     }
 
-
     </View>
   )
 }

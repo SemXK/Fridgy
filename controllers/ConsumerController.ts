@@ -1,6 +1,6 @@
 import { FridgeInvitationCode, NutritionistLinkCode } from "@/constants/interfaces/nutritionist";
 import { NutritionistPivot } from "@/constants/interfaces/pivots";
-import { User } from "@/constants/interfaces/usersInterface";
+import { FitnessStat, User } from "@/constants/interfaces/usersInterface";
 import { AxiosError, AxiosResponse } from "axios";
 import { Controller } from "./Controller";
 
@@ -94,6 +94,20 @@ export abstract class ConsumerController extends Controller {
     .then((res: AxiosResponse<boolean>) => {
       if (res.status === 200) {
         return true;
+      }
+      else {
+        throw new Error("Unexpected response status: " + res.status);
+      }
+    });
+  };
+  /**
+   * Set a product as liked / unliked, based on the current value
+   */
+  static getFitnessStatList = async (itemCount: number): Promise<FitnessStat[]> => {
+    return await this.authenticatedPostCall(`customer/get-fitness-stat-list`, { itemCount })
+    .then((res: AxiosResponse<{ fitnessList: FitnessStat[]}>) => {
+      if (res.status === 200) {
+        return res.data.fitnessList;
       }
       else {
         throw new Error("Unexpected response status: " + res.status);

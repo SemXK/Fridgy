@@ -226,8 +226,8 @@ const LineGraph: FC<LineGraphProps> = ({
                 x={yAxisWidth - 8}
                 y={y + 4}
                 fontSize={10}
-                fill={primaryColor[200]}
-                opacity={0.6}
+                fill={primaryColor[500]}
+                opacity={1}
                 textAnchor="end"
               >
                 {`${value} ${item.label}`}
@@ -290,8 +290,8 @@ const LineGraph: FC<LineGraphProps> = ({
                 }
                 y={graph.height - 8}
                 fontSize={10}
-                fill={primaryColor[200]}
-                opacity={0.6}
+                fill={primaryColor[500]}
+                opacity={1}
                 textAnchor="middle"
               >
                 {`${item.label}`}

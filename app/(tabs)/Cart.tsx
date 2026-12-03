@@ -38,7 +38,7 @@ const CartComponent = () => {
     (paymentChannel as any)?.listen(
       '.PaymentCompletion',
       (e: {message: StripeWebhookResponses}) => {
-        console.log(e)
+        console.log(`Websocket Payment Event; ${e.message}`)
         switch(e.message) {
           case StripeWebhookResponses.ChargeSucceeded:
             setShowPaymentLoading(true)
@@ -55,6 +55,7 @@ const CartComponent = () => {
 
     calculateCartPrice()
   }, [cart])
+
   useFocusEffect(
     useCallback(() => {
       setShowPaymentLoading(false);
@@ -107,7 +108,7 @@ const CartComponent = () => {
         return;
       }
 
-      // * Pagamento con successo
+      // * Pagamento con successo è gestito da paymentChannel
     } 
     catch (err: any) {
       setSnackbarMessage('Qualcosa è andato storto');

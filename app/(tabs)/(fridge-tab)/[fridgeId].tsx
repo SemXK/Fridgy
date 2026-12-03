@@ -153,7 +153,7 @@ const FridgeDetail = () => {
           {
             fridgeDetail ?
 
-              <View className="mb-8 flex-1 p-2 gap-2 ">
+              <View className="mb-8 flex-1 gap-2 ">
                 {/* Descrizione principale Frigo */}
                 <View>
 
@@ -187,7 +187,7 @@ const FridgeDetail = () => {
                 </View>
 
                 {/* Grafico + Elenco tipi prodotto */}
-                <View className="h-[40%] w-screen mb-4 ">
+                <View className="h-[45%] w-screen mb-4 ">
                   <FridgeGraphDetail productList={fridgeDetail.productList} />
                 </View>
 
@@ -301,7 +301,6 @@ const FridgeDetail = () => {
           }        
         </>
       }
-
 
       {/* Agenda BottomSheet */}
       { 

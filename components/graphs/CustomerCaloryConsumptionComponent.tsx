@@ -7,7 +7,7 @@ const CustomerCaloryConsumptionComponent = ({dataList, periodList}: CWCInterface
   return (
     <View>
       <ThemedText
-        label="Apporto Calorico Giornagliero"
+        label="Apporto Calorico Giornaliero"
         darkModeDisabled
         textStyle='text-primary-500 text-xl mb-4'
         font="Nunito-Bold"

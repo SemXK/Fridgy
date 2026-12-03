@@ -9,6 +9,7 @@ interface MPCInterface {
 }
 
 const MiniProfileComponent = ({user}:MPCInterface) => {
+
   return (
     <View className="flex flex-row gap-4 justify-between">
 
@@ -16,13 +17,14 @@ const MiniProfileComponent = ({user}:MPCInterface) => {
       <UserProfileImage user={user as User}/>
       <View className="w-5/6 h-full rounded-2xl p-2">
         <ThemedText
-          label={user?.accessType  ? `${user.name || user.username} ${user.surname || ''}` : 'Utente'} 
-          textStyle='text-2xl'
+          label={user?.accessTypeId  ? `${user.name || user.username} ${user.surname || ''}` : 'Utente'} 
+          textStyle='text-2xl text-primary-500'
+          darkModeDisabled
           font='Nunito-Bold'
         />
-        <ThemedText 
+        {/* <ThemedText 
           label={user?.accessType?.type || 'Ospite non autenticato'} 
-        />        
+        />         */}
       </View>
 
     </View>
