@@ -12,19 +12,20 @@ export async function getEcho(): Promise<typeof Echo<any>> {
 
   const AppName = process.env.EXPO_PUBLIC_PUSHER_APP_NAME;
   const ApiEndpoint = process.env.EXPO_PUBLIC_REVERB_ENDPOINT;
+  const isProdMode = process.env.EXPO_PUBLIC_PROD_MODE === "true"
 
   //| Production development
-  // const pusherClient = new Pusher(AppName as string, {
-  //   cluster: "mt1",
-  //   wsHost: ApiEndpoint,
-  //   wsPort: 80,
-  //   wssPort: 443,
-  //   forceTLS: true,
-  //   enabledTransports: ["ws","wss"],
-  // });
+  const pusherClientProd = new Pusher(AppName as string, {
+    cluster: "mt1",
+    wsHost: ApiEndpoint,
+    wsPort: 80,
+    wssPort: 443,
+    forceTLS: true,
+    enabledTransports: ["ws","wss"],
+  });
 
   //| Local development
-  const pusherClient = new Pusher(AppName as string, {
+  const pusherClientDev = new Pusher(AppName as string, {
     cluster: "mt1",
     wsHost: ApiEndpoint,
     wsPort: 8080,
@@ -32,11 +33,12 @@ export async function getEcho(): Promise<typeof Echo<any>> {
     // disableStats: true,
     enabledTransports: ["ws"],
   });
-
   echoInstance = new Echo({
     broadcaster: "pusher",
-    client: pusherClient,
+    client: isProdMode ? pusherClientProd : pusherClientDev,
   });
 
   return echoInstance;
 }
+
+

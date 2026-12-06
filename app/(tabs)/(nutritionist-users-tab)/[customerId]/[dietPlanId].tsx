@@ -7,6 +7,7 @@ import { Meal } from '@/constants/interfaces/nutritionist';
 import { DailyMealsPayload } from '@/constants/interfaces/requestPayloads/nutritionistPayloads';
 import { NutritionistController } from '@/controllers/NutritionistController';
 import { useLocalSearchParams } from 'expo-router';
+import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -23,7 +24,7 @@ const DietPlanDetail = () => {
   const [mealList, setMealList] = useState<Meal[]>([])
   const [loading, setLoading] = useState<boolean>(false)
   const [showNewMeal, setShowNewMeal] = useState<boolean>(false)
-  const [dayOfWeek, setDayOfWeek] = useState<number>( new Date().getUTCDay() - 1)
+  const [dayOfWeek, setDayOfWeek] = useState<number>( moment().get("D"))
 
   // $ functions
   /*
@@ -52,7 +53,6 @@ const DietPlanDetail = () => {
   const handleSubmit = () => {
     setShowNewMeal(false)
     handleChangeDay(dayOfWeek)
-
   }
 
   // £ Effects

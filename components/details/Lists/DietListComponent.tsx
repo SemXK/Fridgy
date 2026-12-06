@@ -51,7 +51,6 @@ const DietListComponent = ({currentUserDetail, newDietPress}: DLCInterface) => {
       })
   }
 
-
   // % Effects
   useEffect(() => {
     getDietList()
@@ -66,7 +65,7 @@ const DietListComponent = ({currentUserDetail, newDietPress}: DLCInterface) => {
         :
         <View className="flex-1">
 
-          <View className="flex flex-row justify-between items-center mb-4 ">
+          <View className="flex flex-row justify-between items-center mb-4 "> 
             <ThemedText
               label="Lista Piani Alimentari"
               darkModeDisabled

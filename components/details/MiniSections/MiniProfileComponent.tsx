@@ -9,16 +9,14 @@ interface MPCInterface {
 }
 
 const MiniProfileComponent = ({user}:MPCInterface) => {
-
   return (
     <View className="flex flex-row gap-4 justify-between">
-
       {/* User Image */}
       <UserProfileImage user={user as User}/>
       <View className="w-5/6 h-full rounded-2xl p-2">
         <ThemedText
           label={user?.accessTypeId  ? `${user.name || user.username} ${user.surname || ''}` : 'Utente'} 
-          textStyle='text-2xl text-primary-500'
+          textStyle='text-2xl text-white'
           darkModeDisabled
           font='Nunito-Bold'
         />

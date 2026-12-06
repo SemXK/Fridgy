@@ -45,9 +45,10 @@ export default function CustomCalendarHeader({mealList, onDayChange, onEmptyList
 
     date.addDays(diff);
 
-    return Array.from({length: 7}, (_, dayOfWeekIndex) => {
+    const weekDays = Array.from({length: 7}, (_, dayOfWeekIndex) => {
       return date.clone().addDays(dayOfWeekIndex);
     });
+    return weekDays 
   }, [selectedDate]);
 
   useEffect(() => {

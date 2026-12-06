@@ -7,7 +7,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { router, useLocalSearchParams } from 'expo-router'
 import moment from 'moment'
 import React, { useContext } from 'react'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 
 interface DPCInterface {
   dietDetail: DietDetail
@@ -69,12 +69,13 @@ const DietPlanComponent = ({dietDetail}: DPCInterface) => {
                 label={"Aggiunto il " + moment(dietDetail.created_at).format('DD-MM-yyyy')}
               />
             </View>
+            <TouchableOpacity onPress={routeToDietDetail} activeOpacity={0.9}>
               <MaterialCommunityIcons
-                onPress={routeToDietDetail} 
                 name='chevron-right'
                 color={primaryColor[500]}
                 size={32}
               />
+            </TouchableOpacity>
           </View>
           {/* <MacroBarGraphComponent /> */}
           {/* <View className="flex flex-row justify-end self-end h-auto ">
