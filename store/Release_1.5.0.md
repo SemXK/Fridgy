@@ -20,4 +20,5 @@
 - [] Creazione Eventi Sconti
 - [] Gestione Inventario, con separazione per reparto prodotto 
 
-
+## Fix Apple
+[] Fix mail 07/12/2026

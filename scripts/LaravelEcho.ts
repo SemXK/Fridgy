@@ -14,6 +14,7 @@ export async function getEcho(): Promise<typeof Echo<any>> {
   const ApiEndpoint = process.env.EXPO_PUBLIC_REVERB_ENDPOINT;
   const isProdMode = process.env.EXPO_PUBLIC_PROD_MODE === "true"
 
+
   //| Production development
   const pusherClientProd = new Pusher(AppName as string, {
     cluster: "mt1",
