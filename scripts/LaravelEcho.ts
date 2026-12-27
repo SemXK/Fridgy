@@ -13,7 +13,7 @@ export async function getEcho(): Promise<typeof Echo<any>> {
   const AppName = process.env.EXPO_PUBLIC_PUSHER_APP_NAME;
   const ApiEndpoint = process.env.EXPO_PUBLIC_REVERB_ENDPOINT;
   const isProdMode = process.env.EXPO_PUBLIC_PROD_MODE === "true"
-
+  console.log({isProdMode})
 
   //| Production development
   const pusherClientProd = new Pusher(AppName as string, {

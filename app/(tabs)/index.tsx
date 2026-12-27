@@ -115,7 +115,7 @@ const HomePage = () => {
     {
       key: "discounts",
       loading: false,
-      title: "Offerte e Sconti",
+      title: `Offerte e Sconti: ${ process.env.EXPO_PUBLIC_PROD_MODE}`,
       height: 200,
       width: 200,
       data: discountList,
