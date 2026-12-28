@@ -1,7 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
 import CartButton from '../pressable/CartButton';
-import MenuButton from '../pressable/MenuButton';
 import NotificationButton from '../pressable/NotificationButton';
 import ThemedText from '../ui/ThemedText';
 
@@ -16,7 +15,7 @@ const HomePageHeader = (props: HomePageInterface) => {
   return (
   <View className={"flex flex-row justify-between items-center px-4 py-3 " + props.headerClass}>
       <View className="flex flex-row  items-center">
-        <MenuButton/>
+        {/* <MenuButton/> */}
         {props.title && 
           <ThemedText 
             label={props.title} 

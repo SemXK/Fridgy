@@ -9,7 +9,7 @@ import {
   ProductType,
   UnassignedProduct,
 } from "@/constants/interfaces/productInterface";
-import { AddProductToQuantityPayload, AvailableProductPayload, RemoveUserFromFridgePayload } from "@/constants/interfaces/requestPayloads/productPayloads";
+import { AddProductToQuantityPayload, AvailableProductPayload, HomaPageFilterPayload, RemoveUserFromFridgePayload } from "@/constants/interfaces/requestPayloads/productPayloads";
 import { AxiosError, AxiosResponse } from "axios";
 import { Controller } from "./Controller";
 
@@ -33,8 +33,8 @@ export abstract class ProductController extends Controller {
    * @param textQuery text to filter products
    * @returns various lists of filtered products
    */
-  static getShopProducts = async (textQuery?: string, itemsPerPage?: number): Promise<ProductListHomePageResponse | AxiosError> => {
-    return await this.authenticatedPostCall("products/shop-products", { textQuery, itemsPerPage })
+  static getShopProducts = async (payload: HomaPageFilterPayload): Promise<ProductListHomePageResponse | AxiosError> => {
+    return await this.authenticatedPostCall(`products/shop-products?page=${payload.pageNumber}`, payload)
       .then((res: AxiosResponse<ProductListHomePageResponse[]>) => {
         if (res.status === 200) {
           const paginatedResponse: ProductListHomePageResponse = (res as AxiosResponse).data;
